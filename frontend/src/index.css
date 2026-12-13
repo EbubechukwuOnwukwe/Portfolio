@@ -1,25 +1,70 @@
 @import "tailwindcss";
 
-html,
-body {
+@layer base {
+  :root {
+    --font-display: 'Space Grotesk', system-ui, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  html,
+  body {
     margin: 0;
     padding: 0;
-    height: 100%;
+    min-height: 100%;
     background-color: #0B0D10;
-    /* Replace with your color */
-    /* Hide scrollbar for Chrome, Safari, Opera, and newer Edge */
-        &::-webkit-scrollbar {
-            display: none;
-        }
-    
-        /* Hide scrollbar for Firefox */
-        scrollbar-width: none;
-    
-        /* Hide scrollbar for legacy IE and Edge */
-        -ms-overflow-style: none;
-    }
+    color: #E9EEF5;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
 
-/* Ensure the root element fills the screen */
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  ::selection {
+    background-color: rgba(64, 224, 255, 0.25);
+    color: #E9EEF5;
+  }
+}
+
 #root {
-    min-height: 100vh; 
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.mask-edge-fade {
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
 }

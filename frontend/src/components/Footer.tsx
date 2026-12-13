@@ -1,13 +1,28 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { BsTwitterX } from "react-icons/bs";
-import { FaGithub, FaLinkedin } from "react-icons/fa";
-import { MdOutlineEmail } from "react-icons/md";
-import { IoClose } from "react-icons/io5";
+import { BsTwitterX } from 'react-icons/bs';
+import { FaGithub, FaLinkedin } from 'react-icons/fa';
+import { MdOutlineEmail } from 'react-icons/md';
+import { IoClose } from 'react-icons/io5';
+import { ArrowUpIcon, DocumentArrowDownIcon } from '@heroicons/react/24/outline';
 import resume from '../assets/EbubechukwuOnwukwe-Resume.pdf';
 import Profile from '../assets/EO.png';
+import { EASE_OUT_EXPO } from './motionVariants';
 
+const navLinks = [
+  { name: 'Home', href: '/' },
+  { name: 'Projects', href: '/projects' },
+  { name: 'About', href: '/about' },
+  { name: 'Contact', href: '/contact' },
+];
+
+const socialLinks = [
+  { name: 'Twitter / X', icon: BsTwitterX, href: 'https://x.com/Ebubechukw32885' },
+  { name: 'GitHub', icon: FaGithub, href: 'https://github.com/EbubechukwuOnwukwe' },
+  { name: 'LinkedIn', icon: FaLinkedin, href: 'https://www.linkedin.com/in/ebubechukwu-onwukwe' },
+  { name: 'Email', icon: MdOutlineEmail, href: 'mailto:ebube5298@gmail.com' },
+];
 
 const Footer = () => {
   const [isPrivacyOpen, setIsPrivacyOpen] = useState(false);
@@ -24,146 +39,191 @@ const Footer = () => {
     };
   }, [isPrivacyOpen]);
 
-  // Scroll to the top of the page whenever the route path changes
-  useEffect(() => { // eslint-disable-next-line
+  useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [location.pathname]);
 
-  const navLinks = [
-    { name: 'Home', href: '/' },
-    { name: 'Projects', href: '/projects' },
-    { name: 'About', href: '/about' },
-    { name: 'Contact', href: '/contact' },
-    { name: 'Resume(PDF)', href: resume, isDownload: true },
-  ];
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsPrivacyOpen(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
 
-  const socialLinks = [
-    { name: 'Twitter / X', icon: BsTwitterX, href: 'https://x.com/Ebubechukw32885' },
-    { name: 'GitHub', icon: FaGithub, href: 'https://github.com/EbubechukwuOnwukwe' },
-    { name: 'Linkedin', icon: FaLinkedin, href: 'https://www.linkedin.com/in/ebubechukwu-onwukwe' },
-    { name: 'Email', icon: MdOutlineEmail, href: 'mailto:ebube5298@gmail.com' },
-  ];
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   return (
-    <footer className="text-[#E9EEF5] mt-6 bg-[#151A21] py-10 border-t-4 border-slate-800">
-      <div className="xl:flex xl:flex-row xl:justify-center xl:gap-32 xl:items-start">
-        <div className='md:flex md:gap-6 md:justify-center xl:flex-col xl:items-start xl:gap-4'>
-        <img src={Profile}
-              alt="Profile"
-              className='hidden md:block h-50 w-50 rounded-4xl shadow-[0_0_20px_#8B5CF6] xl:shadow-none xl:order-2' />
-        <div className='md:my-5 xl:contents'>
-          <h1 className="text-2xl font-semibold text-center md:text-4xl md:font-semibold md:text-left xl:order-1">Ebube<span className='md:hidden xl:inline'>chukwu</span> Onwukwe <span className='hidden md:inline text-[#767b83]'>/ <span className='xl:block'>Full-Stack <span className='hidden xl:inline'>Developer</span></span></span></h1>
-          <p className="text-center text-xl mt-4 md:text-2xl md:text-left md:text-[#767b83] md:mt-6 xl:mt-0 xl:order-3">
-            © {new Date().getFullYear()} Ebube<span className='md:hidden xl:inline'>chukwu</span> Onwukwe <span className='block md:mt-1'>All rights reserved.</span>
-          </p>
-          <button 
-            onClick={() => setIsPrivacyOpen(true)}
-            className='relative block w-fit text-lg mt-2 group transition-colors duration-300 text-center md:text-left mx-auto md:mx-0 text-[#767b83] hover:text-[#40E0FF] xl:order-4 cursor-pointer'
-          >
-            Privacy Policy
-            <span className="absolute left-0 -bottom-0.5 w-0 h-0.5 bg-[#40E0FF] transition-all duration-300 group-hover:w-full" />
-          </button>
-          </div>
-        </div>
+    <footer className="relative z-10 mt-16 bg-[#0F1319]/90 backdrop-blur-md border-t border-white/10 text-[#E9EEF5]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12">
+          {/* Brand Column */}
+          <div className="md:col-span-5 flex flex-col items-center md:items-start text-center md:text-left">
+            <div className="flex items-center gap-4 mb-4">
+              <motion.img
+                whileHover={{ scale: 1.05, rotate: -2 }}
+                transition={{ type: 'spring', stiffness: 300, damping: 20 }}
+                src={Profile}
+                alt="Ebubechukwu Onwukwe"
+                className="h-14 w-14 rounded-2xl object-cover border border-white/15 shadow-[0_0_24px_rgba(139,92,246,0.25)]"
+              />
+              <div>
+                <h2 className="text-xl sm:text-2xl font-display font-bold tracking-tight">
+                  Ebubechukwu Onwukwe
+                </h2>
+                <p className="text-sm text-[#40E0FF] font-mono">
+                  Team Lead / Software Engineer @ DueSpace Labs
+                </p>
+              </div>
+            </div>
 
-        <div className='md:flex md:justify-center md:gap-45 lg:gap-65 mt-15 xl:mt-0 xl:gap-32'>
-          <div className='flex flex-col items-center md:items-start'>
-            <h1 className="text-3xl text-center mb-4 font-semibold md:text-left xl:text-4xl xl:mb-8">Quick Links</h1>
-            <div className="flex flex-col items-center md:items-start">
-              {navLinks.map((link) => {
-                const isActive = location.pathname === link.href;
-                return link.isDownload ? (
-                    <a 
-                      key={link.name} 
-                      href={link.href} 
-                      download 
-                      className='relative block w-fit text-2xl mb-2 group transition-colors duration-300 text-center md:text-left xl:mb-5 xl:text-3xl'
-                    >
-                      {link.name}
-                      <span className={`absolute left-0 -bottom-1 h-0.5 transition-all duration-300 ${isActive ? 'w-full bg-[#8B5CF6]' : 'w-0 bg-[#40E0FF] group-hover:w-full'}`} />
-                    </a>
-                  ) : (
-                    <Link 
-                      key={link.name} 
-                      to={link.href} 
-                      className='relative block w-fit text-2xl mb-2 group transition-colors duration-300 text-center md:text-left xl:mb-5 xl:text-3xl'
-                    >
-                      {link.name}
-                      <span className={`absolute left-0 -bottom-1 h-0.5 transition-all duration-300 ${isActive ? 'w-full bg-[#8B5CF6]' : 'w-0 bg-[#40E0FF] group-hover:w-full'}`} />
-                    </Link>
-                  )
+            <p className="text-sm sm:text-base text-[#94A3B8] max-w-sm leading-relaxed mb-6">
+              Engineering scalable web applications with React, Next.js, TypeScript, Tailwind CSS, Django, and PostgreSQL.
+            </p>
+
+            {/* Social Icons Row */}
+            <div className="flex items-center gap-3">
+              {socialLinks.map((social) => {
+                const Icon = social.icon;
+                return (
+                  <motion.a
+                    key={social.name}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={social.name}
+                    whileHover={{ y: -3, scale: 1.08 }}
+                    whileTap={{ scale: 0.94 }}
+                    className="h-10 w-10 rounded-xl bg-[#151A21] border border-white/10 flex items-center justify-center text-[#94A3B8] hover:text-[#40E0FF] hover:border-[#40E0FF]/50 hover:shadow-[0_0_16px_rgba(64,224,255,0.2)] transition-colors"
+                  >
+                    <Icon className="text-lg" />
+                  </motion.a>
+                );
               })}
             </div>
           </div>
 
-          <div className='hidden md:flex flex-col items-start'>
-            <h1 className="text-3xl mb-4 font-semibold xl:text-4xl xl:mb-8">Connect & Explore</h1>
-            <div className="flex flex-col items-start">
-              {socialLinks.map((social) => (
-                <a 
-                  key={social.name} 
-                  href={social.href} 
-                  target='_blank' 
-                  rel='noopener noreferrer' 
-                  className='relative block w-fit text-2xl mb-2 group transition-colors duration-300 xl:mb-5 xl:text-3xl'
+          {/* Quick Links Column */}
+          <div className="md:col-span-3 flex flex-col items-center md:items-start">
+            <h3 className="text-xs font-mono uppercase tracking-widest text-[#94A3B8] mb-4">
+              Navigation
+            </h3>
+            <ul className="space-y-2.5 text-center md:text-left">
+              {navLinks.map((link) => {
+                const isActive = location.pathname === link.href;
+                return (
+                  <li key={link.name}>
+                    <Link
+                      to={link.href}
+                      className={`inline-flex items-center gap-2 text-base transition-colors ${
+                        isActive
+                          ? 'text-[#40E0FF] font-semibold'
+                          : 'text-[#CBD5E1] hover:text-[#40E0FF]'
+                      }`}
+                    >
+                      {link.name}
+                    </Link>
+                  </li>
+                );
+              })}
+              <li>
+                <a
+                  href={resume}
+                  download
+                  className="inline-flex items-center gap-1.5 text-base text-[#CBD5E1] hover:text-[#40E0FF] transition-colors"
                 >
-                  {social.name}
-                  <span className="absolute left-0 -bottom-1 w-0 h-0.5 bg-[#40E0FF] transition-all duration-300 group-hover:w-full" />
+                  <span>Resume (PDF)</span>
+                  <DocumentArrowDownIcon className="h-4 w-4" />
                 </a>
-              ))}
-            </div>
+              </li>
+            </ul>
           </div>
+
+          {/* Connect & Back to Top Column */}
+          <div className="md:col-span-4 flex flex-col items-center md:items-start justify-between">
+            <div className="w-full flex flex-col items-center md:items-start">
+              <h3 className="text-xs font-mono uppercase tracking-widest text-[#94A3B8] mb-4">
+                Connect & Explore
+              </h3>
+              <ul className="space-y-2.5 text-center md:text-left mb-6">
+                {socialLinks.map((social) => (
+                  <li key={social.name}>
+                    <a
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-base text-[#CBD5E1] hover:text-[#40E0FF] transition-colors"
+                    >
+                      {social.name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <motion.button
+              onClick={scrollToTop}
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.96 }}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#151A21] border border-white/10 text-xs font-mono text-[#94A3B8] hover:text-[#40E0FF] hover:border-[#40E0FF]/40 transition-colors cursor-pointer"
+            >
+              <span>Back to top</span>
+              <ArrowUpIcon className="h-3.5 w-3.5" />
+            </motion.button>
+          </div>
+        </div>
+
+        {/* Bottom Bar */}
+        <div className="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-[#94A3B8]">
+          <p>© {new Date().getFullYear()} Ebubechukwu Onwukwe. All rights reserved.</p>
+          <button
+            onClick={() => setIsPrivacyOpen(true)}
+            className="text-[#94A3B8] hover:text-[#40E0FF] transition-colors cursor-pointer"
+          >
+            Privacy Policy
+          </button>
         </div>
       </div>
 
-        <div className='flex justify-center gap-6 text-4xl mt-8 md:hidden'>
-            {socialLinks.map((social) => (
-              <motion.a key={social.name} 
-                        href={social.href} 
-                        target='_blank' 
-                        rel='noopener noreferrer' 
-                        whileHover={{ scale: 1.2, color: "#40E0FF" }} 
-                        whileTap={{ scale: 0.8, color: "#40E0FF" }} 
-                        className='text-slate-400 transition-colors duration-300'>
-                <social.icon />
-              </motion.a>
-            ))}
-        </div>
-
+      {/* Privacy Policy Modal */}
       <AnimatePresence>
         {isPrivacyOpen && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-            {/* Backdrop - handles "focus taken off" (clicking outside) */}
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setIsPrivacyOpen(false)}
               className="absolute inset-0 bg-black/80 backdrop-blur-sm"
             />
-            {/* Modal Content */}
-            <motion.div 
-              initial={{ scale: 0.9, opacity: 0, y: 20 }}
+            <motion.div
+              initial={{ scale: 0.92, opacity: 0, y: 20 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
-              exit={{ scale: 0.9, opacity: 0, y: 20 }}
-              className="relative bg-[#151A21] border-2 border-slate-800 p-8 md:p-12 rounded-3xl max-w-lg w-full shadow-[0_0_30px_rgba(0,0,0,0.5)] z-10"
+              exit={{ scale: 0.94, opacity: 0, y: 12 }}
+              transition={{ duration: 0.25, ease: EASE_OUT_EXPO }}
+              className="relative bg-[#151A21] border border-white/15 p-6 sm:p-8 rounded-3xl max-w-lg w-full shadow-[0_0_40px_rgba(0,0,0,0.6)] z-10"
             >
-              <button 
+              <button
                 onClick={() => setIsPrivacyOpen(false)}
-                className="absolute top-4 right-4 text-gray-400 hover:text-[#40E0FF] transition-colors p-2"
+                aria-label="Close privacy policy"
+                className="absolute top-4 right-4 text-[#94A3B8] hover:text-[#40E0FF] transition-colors p-2 rounded-xl hover:bg-white/5 cursor-pointer"
               >
-                <IoClose className="text-3xl md:text-4xl" />
+                <IoClose className="text-2xl" />
               </button>
-              <h2 className="text-2xl md:text-4xl font-bold mb-4 md:mb-6 text-[#40E0FF]">Privacy Policy</h2>
-              <p className="text-lg md:text-2xl leading-relaxed text-[#E9EEF5] opacity-90">
-                I respect your privacy. This site uses no cookie, and I do not collect or store your personal data. If you contact me via the form, that data is used only to reply to your inquiry.
+              <h2 className="text-2xl font-display font-bold mb-3 text-[#40E0FF]">
+                Privacy Policy
+              </h2>
+              <p className="text-base leading-relaxed text-[#CBD5E1]">
+                I respect your privacy. This site uses no cookies, and I do not collect or store your personal data. If you contact me via the form, that data is used only to reply to your inquiry.
               </p>
             </motion.div>
           </div>
         )}
       </AnimatePresence>
     </footer>
-  )
-}
+  );
+};
 
-export default Footer
+export default Footer;
