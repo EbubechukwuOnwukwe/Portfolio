@@ -18,7 +18,7 @@ export interface ProjectItem {
   featured?: boolean;
 }
 
-export const CATEGORIES = ["All", "React", "Django", "Full-Stack", "Mobile"] as const;
+export const CATEGORIES = ["All", "React", "Next.js", "Django", "Full-Stack", "Mobile"] as const;
 
 export const PROJECTS_DATA: ProjectItem[] = [
   {
@@ -52,14 +52,14 @@ export const PROJECTS_DATA: ProjectItem[] = [
   {
     id: "duespace",
     title: "DueSpace",
-    tags: ["React", "Tailwind", "Framer-Motion"],
+    tags: ["Next.js", "React", "Tailwind", "Framer-Motion"],
     viewLink: "https://duespace.com",
     codeLink: "",
     description:
       "Led the development team at DueSpace, overseeing the planning, development, and delivery of web projects. Coordinated technical implementation, guided development decisions, and ensured projects were completed to a professional standard across functionality, performance, and user experience.",
     mobileDescription:
       "Led the DueSpace dev team — overseeing planning, development, and delivery of multiple web projects.",
-    topTag: "React",
+    topTag: "Next.js",
     image: DS,
     featured: true,
   },
